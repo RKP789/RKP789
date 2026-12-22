@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="t d">
+  <title id="t">Sensor-to-insight pipeline</title>
+  <desc id="d">Animated diagram: ESP32-S3 sensors publish over MQTT to a Mosquitto broker, a Python ingest service writes to MongoDB, a Node and Express API serves React dashboards and Flutter apps, and firmware updates flow back to devices.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05060F"/>
+      <stop offset="1" stop-color="#0B1026"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.015"/>
+    </linearGradient>
+    <linearGradient id="bus" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.5" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .sans { font-family: 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: Consolas, 'SFMono-Regular', Menlo, 'Courier New', monospace; }
+      .stage { font-size: 11px; letter-spacing: 3px; fill: #64748B; }
+      .ttl { font-size: 15px; font-weight: 700; fill: #E0E7FF; }
+      .sub { font-size: 12px; fill: #94A3B8; }
+      .ring { fill: none; stroke: #22D3EE; stroke-width: 1.6; opacity: 0; animation: lit 6s ease-in-out infinite; }
+      @keyframes lit { 0%, 100% { opacity: 0; } 8% { opacity: 1; } 22% { opacity: 0; } }
+      .flow { stroke-dasharray: 6 8; animation: dash 1.2s linear infinite; }
+      .back { stroke-dasharray: 4 10; animation: dashBack 1.6s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -14; } }
+      @keyframes dashBack { to { stroke-dashoffset: 14; } }
+      .bob { animation: bob 4s ease-in-out infinite; }
+      @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="350" rx="18" fill="url(#bg)"/>
+  <g stroke="#3B82F6" stroke-opacity="0.06">
+    <path d="M0 70 H1200 M0 140 H1200 M0 210 H1200 M0 280 H1200"/>
+    <path d="M200 0 V350 M400 0 V350 M600 0 V350 M800 0 V350 M1000 0 V350"/>
+  </g>
+
+  <text x="600" y="40" text-anchor="middle" class="sans" font-size="20" font-weight="800" letter-spacing="5" fill="#E0E7FF">SENSOR-TO-INSIGHT PIPELINE</text>
+  <text x="600" y="63" text-anchor="middle" class="mono" font-size="12" fill="#22D3EE" letter-spacing="1">a real-time air-quality platform, built end to end</text>
+
+  <!-- stage labels -->
+  <g class="mono stage" text-anchor="middle">
+    <text x="110" y="100">COLLECT</text>
+    <text x="306" y="100">TRANSPORT</text>
+    <text x="502" y="100">PROCESS</text>
+    <text x="698" y="100">STORE · ANALYZE</text>
+    <text x="894" y="100">SERVE</text>
+    <text x="1090" y="100">VISUALIZE</text>
+  </g>
+
+  <!-- connectors between cards -->
+  <g stroke="url(#bus)" stroke-width="2" fill="none">
+    <path class="flow" d="M190 170 H226"/>
+    <path class="flow" d="M386 170 H422"/>
+    <path class="flow" d="M582 170 H618"/>
+    <path class="flow" d="M778 170 H814"/>
+    <path class="flow" d="M974 170 H1010"/>
+  </g>
+  <g fill="#22D3EE">
+    <path d="M222 165 L230 170 L222 175 Z"/><path d="M418 165 L426 170 L418 175 Z"/>
+    <path d="M614 165 L622 170 L614 175 Z"/><path d="M810 165 L818 170 L810 175 Z"/>
+    <path d="M1006 165 L1014 170 L1006 175 Z"/>
+  </g>
+
+  <!-- data bus with travelling packets -->
+  <path d="M110 232 V262 H1090 V232" fill="none" stroke="url(#bus)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <g stroke="#22D3EE" stroke-opacity="0.4"><path d="M306 232 V262 M502 232 V262 M698 232 V262 M894 232 V262"/></g>
+  <g filter="url(#glow)">
+    <rect width="10" height="4" rx="2" fill="#22D3EE"><animateMotion dur="6s" repeatCount="indefinite" path="M110 232 V262 H1090 V232"/></rect>
+    <rect width="10" height="4" rx="2" fill="#3B82F6"><animateMotion dur="6s" begin="-2s" repeatCount="indefinite" path="M110 232 V262 H1090 V232"/></rect>
+    <rect width="10" height="4" rx="2" fill="#8B5CF6"><animateMotion dur="6s" begin="-4s" repeatCount="indefinite" path="M110 232 V262 H1090 V232"/></rect>
+  </g>
+
+  <!-- return path: OTA firmware back to devices -->
+  <path class="back" d="M894 262 V300 H110 V262" fill="none" stroke="#8B5CF6" stroke-opacity="0.7" stroke-width="1.5"/>
+  <circle r="3.5" fill="#C4B5FD" filter="url(#glow)"><animateMotion dur="5s" repeatCount="indefinite" path="M894 262 V300 H110 V262"/></circle>
+  <text x="502" y="322" text-anchor="middle" class="mono" font-size="11" letter-spacing="2" fill="#A78BFA">OTA FIRMWARE · DEVICE COMMANDS · BLE PROVISIONING</text>
+
+  <!-- cards -->
+  <g class="sans">
+    <!-- 1 sensors -->
+    <g class="bob">
+      <rect x="30" y="110" width="160" height="122" rx="14" fill="url(#glass)" stroke="url(#edge)"/>
+      <rect class="ring" x="30" y="110" width="160" height="122" rx="14" style="animation-delay:0s"/>
+      <g transform="translate(94 124)" fill="none" stroke="#22D3EE" stroke-width="1.6">
+        <rect x="4" y="4" width="24" height="24" rx="3" fill="#22D3EE" fill-opacity="0.12"/>
+        <rect x="11" y="11" width="10" height="10" rx="1.5" fill="#22D3EE" fill-opacity="0.5" stroke="none"/>
+        <path d="M10 0 V4 M16 0 V4 M22 0 V4 M10 28 V32 M16 28 V32 M22 28 V32 M0 10 H4 M0 16 H4 M0 22 H4 M28 10 H32 M28 16 H32 M28 22 H32"/>
+      </g>
+      <text x="110" y="184" text-anchor="middle" class="ttl">ESP32-S3 Sensors</text>
+      <text x="110" y="203" text-anchor="middle" class="sub">C++ firmware</text>
+      <text x="110" y="220" text-anchor="middle" class="sub mono" font-size="10.5">PM · CO₂ · T/RH · GPS</text>
+    </g>
+    <!-- 2 mqtt -->
+    <g class="bob" style="animation-delay:-0.7s">
+      <rect x="226" y="110" width="160" height="122" rx="14" fill="url(#glass)" stroke="url(#edge)"/>
+      <rect class="ring" x="226" y="110" width="160" height="122" rx="14" style="animation-delay:1s"/>
+      <g transform="translate(306 142)" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round">
+        <circle r="3.5" fill="#3B82F6"/>
+        <path d="M-9 -9 A13 13 0 0 0 -9 9 M9 -9 A13 13 0 0 1 9 9"/>
+        <path d="M-15 -15 A21 21 0 0 0 -15 15 M15 -15 A21 21 0 0 1 15 15" stroke-opacity="0.55"/>
+      </g>
+      <text x="306" y="184" text-anchor="middle" class="ttl">MQTT Broker</text>
+      <text x="306" y="203" text-anchor="middle" class="sub">Mosquitto</text>
+      <text x="306" y="220" text-anchor="middle" class="sub mono" font-size="10.5">plain + TLS listeners</text>
+    </g>
+    <!-- 3 ingest -->
+    <g class="bob" style="animation-delay:-1.4s">
+      <rect x="422" y="110" width="160" height="122" rx="14" fill="url(#glass)" stroke="url(#edge)"/>
+      <rect class="ring" x="422" y="110" width="160" height="122" rx="14" style="animation-delay:2s"/>
+      <g transform="translate(486 124)" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M0 2 H32 L20 16 V30 L12 26 V16 Z" fill="#22D3EE" fill-opacity="0.12"/>
+      </g>
+      <text x="502" y="184" text-anchor="middle" class="ttl">Ingest Service</text>
+      <text x="502" y="203" text-anchor="middle" class="sub">Python · paho-mqtt</text>
+      <text x="502" y="220" text-anchor="middle" class="sub mono" font-size="10.5">validate · enrich · alert</text>
+    </g>
+    <!-- 4 mongodb -->
+    <g class="bob" style="animation-delay:-2.1s">
+      <rect x="618" y="110" width="160" height="122" rx="14" fill="url(#glass)" stroke="url(#edge)"/>
+      <rect class="ring" x="618" y="110" width="160" height="122" rx="14" style="animation-delay:3s"/>
+      <g transform="translate(682 122)" fill="none" stroke="#8B5CF6" stroke-width="1.6">
+        <ellipse cx="16" cy="6" rx="16" ry="5" fill="#8B5CF6" fill-opacity="0.25"/>
+        <path d="M0 6 V30 A16 5 0 0 0 32 30 V6"/>
+        <path d="M0 14 A16 5 0 0 0 32 14 M0 22 A16 5 0 0 0 32 22" stroke-opacity="0.6"/>
+      </g>
+      <text x="698" y="184" text-anchor="middle" class="ttl">Time-series Store</text>
+      <text x="698" y="203" text-anchor="middle" class="sub">MongoDB</text>
+      <text x="698" y="220" text-anchor="middle" class="sub mono" font-size="10.5">aggregations · AQI</text>
+    </g>
+    <!-- 5 api -->
+    <g class="bob" style="animation-delay:-2.8s">
+      <rect x="814" y="110" width="160" height="122" rx="14" fill="url(#glass)" stroke="url(#edge)"/>
+      <rect class="ring" x="814" y="110" width="160" height="122" rx="14" style="animation-delay:4s"/>
+      <g transform="translate(894 141)" fill="none" stroke="#3B82F6" stroke-width="1.6">
+        <path d="M0 -17 L15 -8.5 V8.5 L0 17 L-15 8.5 V-8.5 Z" fill="#3B82F6" fill-opacity="0.12"/>
+        <path d="M-5 -5 L-9 0 L-5 5 M5 -5 L9 0 L5 5" stroke="#22D3EE" stroke-linecap="round"/>
+      </g>
+      <text x="894" y="184" text-anchor="middle" class="ttl">REST API</text>
+      <text x="894" y="203" text-anchor="middle" class="sub">Node.js · Express</text>
+      <text x="894" y="220" text-anchor="middle" class="sub mono" font-size="10.5">JWT · alerts · AI</text>
+    </g>
+    <!-- 6 apps -->
+    <g class="bob" style="animation-delay:-3.5s">
+      <rect x="1010" y="110" width="160" height="122" rx="14" fill="url(#glass)" stroke="url(#edge)"/>
+      <rect class="ring" x="1010" y="110" width="160" height="122" rx="14" style="animation-delay:5s"/>
+      <g transform="translate(1072 124)" fill="none" stroke="#22D3EE" stroke-width="1.6">
+        <rect x="0" y="0" width="36" height="24" rx="3" fill="#22D3EE" fill-opacity="0.08"/>
+        <path d="M12 30 H24 M18 24 V30"/>
+        <path d="M7 18 V13 M13 18 V8 M19 18 V11 M25 18 V5 M31 18 V9" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <text x="1090" y="184" text-anchor="middle" class="ttl">Dashboards</text>
+      <text x="1090" y="203" text-anchor="middle" class="sub">React · Flutter</text>
+      <text x="1090" y="220" text-anchor="middle" class="sub mono" font-size="10.5">web · mobile · kiosk</text>
+    </g>
+  </g>
+</svg>

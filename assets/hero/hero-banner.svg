@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="t d">
+  <title id="t">Ritesh Kumar Prajapati, Full-Stack Data Scientist</title>
+  <desc id="d">Animated banner with a rotating wireframe data sphere, orbiting signals, a perspective grid floor and rising data particles.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05060F"/>
+      <stop offset="0.55" stop-color="#0B1026"/>
+      <stop offset="1" stop-color="#140B33"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.5" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+      <animate attributeName="x1" values="0;-0.6;0" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="1;0.4;1" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#3B82F6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#05060F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="0.6" stop-color="#3B82F6" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.18"/>
+    </radialGradient>
+    <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <clipPath id="floor"><rect x="0" y="352" width="1200" height="88"/></clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: Consolas, 'SFMono-Regular', Menlo, 'Courier New', monospace; }
+      .name { font-size: 58px; font-weight: 800; letter-spacing: 1px; }
+      .fade-in { opacity: 0; animation: fadeUp 1.2s ease-out forwards; }
+      .d1 { animation-delay: 0.2s; } .d2 { animation-delay: 0.5s; } .d3 { animation-delay: 0.8s; }
+      .d4 { animation-delay: 1.1s; } .d5 { animation-delay: 1.4s; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+      .p { animation: rise 9s linear infinite; }
+      @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.9; } 85% { opacity: 0.6; } 100% { transform: translateY(-260px); opacity: 0; } }
+      .float { animation: float 6s ease-in-out infinite; }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+      .blink { animation: blink 1.1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .node { animation: pulse 2.8s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="440" rx="18" fill="url(#bg)"/>
+
+  <!-- dotted backdrop grid -->
+  <g fill="#3B82F6" opacity="0.18">
+    <circle cx="40" cy="40" r="1"/><circle cx="100" cy="40" r="1"/><circle cx="160" cy="40" r="1"/><circle cx="220" cy="40" r="1"/><circle cx="280" cy="40" r="1"/>
+    <circle cx="40" cy="100" r="1"/><circle cx="100" cy="100" r="1"/><circle cx="160" cy="100" r="1"/><circle cx="220" cy="100" r="1"/>
+    <circle cx="40" cy="160" r="1"/><circle cx="100" cy="160" r="1"/><circle cx="160" cy="160" r="1"/>
+    <circle cx="40" cy="220" r="1"/><circle cx="100" cy="220" r="1"/>
+    <circle cx="1160" cy="40" r="1"/><circle cx="1100" cy="40" r="1"/><circle cx="1040" cy="40" r="1"/>
+    <circle cx="1160" cy="100" r="1"/><circle cx="1100" cy="100" r="1"/>
+    <circle cx="1160" cy="160" r="1"/>
+  </g>
+
+  <!-- perspective grid floor -->
+  <g clip-path="url(#floor)" stroke="#22D3EE" stroke-width="1" fill="none">
+    <rect x="0" y="352" width="1200" height="88" fill="url(#floorFade)" stroke="none" opacity="0.35"/>
+    <g opacity="0.35">
+      <line x1="0" y1="358" x2="1200" y2="358"/>
+      <line x1="0" y1="368" x2="1200" y2="368"/>
+      <line x1="0" y1="382" x2="1200" y2="382"/>
+      <line x1="0" y1="401" x2="1200" y2="401"/>
+      <line x1="0" y1="426" x2="1200" y2="426"/>
+    </g>
+    <g opacity="0.28">
+      <line x1="600" y1="330" x2="-600" y2="440"/><line x1="600" y1="330" x2="-300" y2="440"/>
+      <line x1="600" y1="330" x2="0" y2="440"/><line x1="600" y1="330" x2="200" y2="440"/>
+      <line x1="600" y1="330" x2="400" y2="440"/><line x1="600" y1="330" x2="600" y2="440"/>
+      <line x1="600" y1="330" x2="800" y2="440"/><line x1="600" y1="330" x2="1000" y2="440"/>
+      <line x1="600" y1="330" x2="1200" y2="440"/><line x1="600" y1="330" x2="1500" y2="440"/>
+      <line x1="600" y1="330" x2="1800" y2="440"/>
+    </g>
+    <line x1="0" x2="1200" stroke-width="2" stroke="#8B5CF6" filter="url(#glow)">
+      <animate attributeName="y1" values="352;440" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="352;440" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0" dur="3s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- rising data particles -->
+  <g fill="#22D3EE">
+    <circle class="p" cx="620" cy="400" r="1.6" style="animation-delay:0s"/>
+    <circle class="p" cx="700" cy="420" r="1.2" style="animation-delay:-1.5s"/>
+    <circle class="p" cx="760" cy="410" r="2" style="animation-delay:-3s" fill="#8B5CF6"/>
+    <circle class="p" cx="820" cy="430" r="1.4" style="animation-delay:-4.5s"/>
+    <circle class="p" cx="980" cy="420" r="1.8" style="animation-delay:-2s" fill="#8B5CF6"/>
+    <circle class="p" cx="1040" cy="400" r="1.2" style="animation-delay:-6s"/>
+    <circle class="p" cx="1110" cy="430" r="1.6" style="animation-delay:-7.5s"/>
+    <circle class="p" cx="660" cy="430" r="1" style="animation-delay:-5.2s" fill="#3B82F6"/>
+    <circle class="p" cx="1160" cy="410" r="1.3" style="animation-delay:-3.7s" fill="#3B82F6"/>
+    <circle class="p" cx="560" cy="420" r="1.1" style="animation-delay:-8s"/>
+    <circle class="p" cx="80" cy="430" r="1.4" style="animation-delay:-2.6s" fill="#8B5CF6"/>
+    <circle class="p" cx="250" cy="420" r="1.2" style="animation-delay:-6.8s"/>
+    <circle class="p" cx="430" cy="430" r="1.5" style="animation-delay:-4s" fill="#3B82F6"/>
+  </g>
+
+  <!-- data sphere -->
+  <circle cx="900" cy="205" r="210" fill="url(#halo)"/>
+  <g class="float">
+    <g transform="rotate(-18 900 205)">
+      <circle cx="900" cy="205" r="125" fill="url(#core)" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.2"/>
+      <g fill="none" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1">
+        <ellipse cx="900" cy="115" rx="86.7" ry="22"/>
+        <ellipse cx="900" cy="160" rx="116.6" ry="30"/>
+        <ellipse cx="900" cy="205" rx="125" ry="33" stroke="#22D3EE" stroke-opacity="0.7"/>
+        <ellipse cx="900" cy="250" rx="116.6" ry="30"/>
+        <ellipse cx="900" cy="295" rx="86.7" ry="22"/>
+      </g>
+      <g fill="none" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="1">
+        <ellipse cx="900" cy="205" ry="125" rx="125"><animate attributeName="rx" values="125;0;125" dur="9s" begin="0s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="900" cy="205" ry="125" rx="125"><animate attributeName="rx" values="125;0;125" dur="9s" begin="-1.5s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="900" cy="205" ry="125" rx="125"><animate attributeName="rx" values="125;0;125" dur="9s" begin="-3s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="900" cy="205" ry="125" rx="125"><animate attributeName="rx" values="125;0;125" dur="9s" begin="-4.5s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="900" cy="205" ry="125" rx="125"><animate attributeName="rx" values="125;0;125" dur="9s" begin="-6s" repeatCount="indefinite"/></ellipse>
+        <ellipse cx="900" cy="205" ry="125" rx="125"><animate attributeName="rx" values="125;0;125" dur="9s" begin="-7.5s" repeatCount="indefinite"/></ellipse>
+      </g>
+    </g>
+
+    <!-- neural constellation on the sphere -->
+    <g stroke="#22D3EE" stroke-opacity="0.5" stroke-width="1">
+      <line x1="842" y1="140" x2="905" y2="118"/><line x1="905" y1="118" x2="968" y2="158"/>
+      <line x1="842" y1="140" x2="880" y2="205"/><line x1="880" y1="205" x2="968" y2="158"/>
+      <line x1="880" y1="205" x2="950" y2="248"/><line x1="968" y1="158" x2="1004" y2="214"/>
+      <line x1="1004" y1="214" x2="950" y2="248"/><line x1="880" y1="205" x2="820" y2="252"/>
+      <line x1="820" y1="252" x2="886" y2="294"/><line x1="886" y1="294" x2="950" y2="248"/>
+      <line x1="800" y1="190" x2="842" y2="140"/><line x1="800" y1="190" x2="880" y2="205"/>
+    </g>
+    <g filter="url(#glow)">
+      <circle class="node" cx="842" cy="140" r="4" fill="#22D3EE"/>
+      <circle class="node" cx="905" cy="118" r="3.5" fill="#8B5CF6" style="animation-delay:-0.6s"/>
+      <circle class="node" cx="968" cy="158" r="4.5" fill="#22D3EE" style="animation-delay:-1.2s"/>
+      <circle class="node" cx="880" cy="205" r="5.5" fill="#E0F2FE" style="animation-delay:-0.3s"/>
+      <circle class="node" cx="1004" cy="214" r="3.5" fill="#8B5CF6" style="animation-delay:-1.8s"/>
+      <circle class="node" cx="950" cy="248" r="4.5" fill="#3B82F6" style="animation-delay:-2.2s"/>
+      <circle class="node" cx="820" cy="252" r="3.5" fill="#22D3EE" style="animation-delay:-0.9s"/>
+      <circle class="node" cx="886" cy="294" r="3.5" fill="#8B5CF6" style="animation-delay:-1.5s"/>
+      <circle class="node" cx="800" cy="190" r="3" fill="#3B82F6" style="animation-delay:-2.5s"/>
+    </g>
+    <!-- signal travelling along the constellation -->
+    <circle r="3" fill="#FFFFFF" filter="url(#glow)">
+      <animateMotion dur="5s" repeatCount="indefinite" path="M800,190 L842,140 L905,118 L968,158 L1004,214 L950,248 L886,294 L820,252 L880,205 L800,190"/>
+    </circle>
+  </g>
+
+  <!-- orbits -->
+  <g transform="rotate(-14 900 205)">
+    <ellipse cx="900" cy="205" rx="195" ry="46" fill="none" stroke="#22D3EE" stroke-opacity="0.35" stroke-dasharray="3 7"/>
+    <circle r="5" fill="#22D3EE" filter="url(#glow)">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M705,205 a195,46 0 1,0 390,0 a195,46 0 1,0 -390,0"/>
+    </circle>
+  </g>
+  <g transform="rotate(22 900 205)">
+    <ellipse cx="900" cy="205" rx="168" ry="34" fill="none" stroke="#8B5CF6" stroke-opacity="0.35"/>
+    <circle r="4" fill="#8B5CF6" filter="url(#glow)">
+      <animateMotion dur="5.5s" repeatCount="indefinite" path="M1068,205 a168,34 0 1,1 -336,0 a168,34 0 1,1 336,0"/>
+    </circle>
+  </g>
+
+  <!-- floating code glyphs -->
+  <g class="mono" font-size="18" fill="#8B5CF6" fill-opacity="0.7">
+    <text x="700" y="92" class="float" style="animation-delay:-1s">{ }</text>
+    <text x="1080" y="96" class="float" style="animation-delay:-2.5s" fill="#22D3EE">&lt;/&gt;</text>
+    <text x="1110" y="300" class="float" style="animation-delay:-4s">Σ</text>
+    <text x="690" y="330" class="float" style="animation-delay:-3s" fill="#3B82F6">λ</text>
+    <text x="1040" y="350" class="float" style="animation-delay:-5s" fill="#22D3EE">∂x</text>
+  </g>
+
+  <!-- identity -->
+  <g class="sans">
+    <text x="70" y="118" class="mono fade-in d1" font-size="15" fill="#22D3EE" letter-spacing="2">&gt; hello_world --whoami<tspan class="blink">_</tspan></text>
+    <text x="68" y="188" class="name fade-in d2" fill="url(#txt)">Ritesh Kumar Prajapati</text>
+    <text x="70" y="232" class="fade-in d3" font-size="21" font-weight="600" fill="#E0E7FF" letter-spacing="6">FULL-STACK DATA SCIENTIST</text>
+    <rect x="70" y="250" width="120" height="3" rx="1.5" fill="url(#txt)" class="fade-in d3"/>
+    <text x="70" y="290" class="fade-in d4" font-size="19" fill="#A5B4FC">Turning Data into Intelligence.</text>
+    <text x="70" y="316" class="fade-in d4" font-size="19" fill="#C4B5FD">Building Intelligence into Reality.</text>
+    <g class="fade-in d5 mono" font-size="12" letter-spacing="1.5">
+      <rect x="70" y="340" width="74" height="26" rx="13" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.6"/>
+      <text x="107" y="357" text-anchor="middle" fill="#22D3EE">DATA</text>
+      <rect x="154" y="340" width="52" height="26" rx="13" fill="#8B5CF6" fill-opacity="0.08" stroke="#8B5CF6" stroke-opacity="0.6"/>
+      <text x="180" y="357" text-anchor="middle" fill="#C4B5FD">AI</text>
+      <rect x="216" y="340" width="118" height="26" rx="13" fill="#3B82F6" fill-opacity="0.08" stroke="#3B82F6" stroke-opacity="0.6"/>
+      <text x="275" y="357" text-anchor="middle" fill="#93C5FD">FULL-STACK</text>
+      <rect x="344" y="340" width="56" height="26" rx="13" fill="#22D3EE" fill-opacity="0.08" stroke="#22D3EE" stroke-opacity="0.6"/>
+      <text x="372" y="357" text-anchor="middle" fill="#22D3EE">IoT</text>
+    </g>
+  </g>
+
+  <!-- HUD corners -->
+  <g stroke="#22D3EE" stroke-opacity="0.6" stroke-width="2" fill="none">
+    <path d="M24 48 V24 H48"/><path d="M1152 24 H1176 V48"/>
+    <path d="M24 392 V416 H48"/><path d="M1176 392 V416 H1152"/>
+  </g>
+  <text x="1150" y="44" text-anchor="end" class="mono" font-size="11" fill="#64748B" letter-spacing="2">SENSOR → MODEL → PRODUCT</text>
+</svg>

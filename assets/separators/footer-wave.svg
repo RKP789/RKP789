@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" role="img" aria-labelledby="t">
+  <title id="t">From raw signals to real decisions. Thanks for visiting.</title>
+  <defs>
+    <linearGradient id="w1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="w3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1026"/>
+      <stop offset="1" stop-color="#05060F"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="200" rx="18"/></clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: Consolas, 'SFMono-Regular', Menlo, 'Courier New', monospace; }
+      .slow { animation: drift 14s linear infinite; }
+      .fast { animation: drift 9s linear infinite reverse; }
+      .base { animation: drift 20s linear infinite; }
+      @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-1200px); } }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="200" fill="#05060F"/>
+    <g class="slow">
+      <path d="M0 112 Q150 84 300 112 T600 112 T900 112 T1200 112 T1500 112 T1800 112 T2100 112 T2400 112 V200 H0 Z" fill="url(#w1)" fill-opacity="0.35"/>
+    </g>
+    <g class="fast">
+      <path d="M0 132 Q100 112 200 132 T400 132 T600 132 T800 132 T1000 132 T1200 132 T1400 132 T1600 132 T1800 132 T2000 132 T2200 132 T2400 132 V200 H0 Z" fill="url(#w2)" fill-opacity="0.45"/>
+    </g>
+    <g class="base">
+      <path d="M0 154 Q150 142 300 154 T600 154 T900 154 T1200 154 T1500 154 T1800 154 T2100 154 T2400 154 V200 H0 Z" fill="url(#w3)"/>
+    </g>
+    <text x="600" y="62" text-anchor="middle" class="sans" font-size="24" font-weight="700" fill="url(#txt)" letter-spacing="1">From raw signals to real decisions.</text>
+    <text x="600" y="90" text-anchor="middle" class="mono" font-size="12" fill="#64748B" letter-spacing="3">THANKS FOR VISITING · LET'S BUILD SOMETHING INTELLIGENT</text>
+  </g>
+</svg>

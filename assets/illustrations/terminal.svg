@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-labelledby="t d">
+  <title id="t">Data science workstation terminal</title>
+  <desc id="d">Animated terminal that types whoami, prints a stack file grouped by pipeline stage, runs a real-time pipeline with status checks, and prints a development philosophy.</desc>
+  <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E1430"/>
+      <stop offset="1" stop-color="#070A1A"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dy="10"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.6"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="c1"><rect x="40" y="70" height="30" width="0"><animate attributeName="width" values="0;0;420;420" keyTimes="0;0.02;0.07;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c2"><rect x="40" y="98" height="30" width="0"><animate attributeName="width" values="0;0;920;920" keyTimes="0;0.09;0.10;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c3"><rect x="40" y="126" height="30" width="0"><animate attributeName="width" values="0;0;420;420" keyTimes="0;0.13;0.19;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c4"><rect x="40" y="154" height="30" width="0"><animate attributeName="width" values="0;0;920;920" keyTimes="0;0.21;0.215;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c5"><rect x="40" y="182" height="30" width="0"><animate attributeName="width" values="0;0;920;920" keyTimes="0;0.23;0.235;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c6"><rect x="40" y="210" height="30" width="0"><animate attributeName="width" values="0;0;920;920" keyTimes="0;0.25;0.255;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c7"><rect x="40" y="238" height="30" width="0"><animate attributeName="width" values="0;0;920;920" keyTimes="0;0.27;0.275;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c8"><rect x="40" y="266" height="30" width="0"><animate attributeName="width" values="0;0;920;920" keyTimes="0;0.29;0.295;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c9"><rect x="40" y="294" height="30" width="0"><animate attributeName="width" values="0;0;500;500" keyTimes="0;0.33;0.41;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c10"><rect x="40" y="350" height="30" width="0"><animate attributeName="width" values="0;0;920;920" keyTimes="0;0.58;0.585;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c11"><rect x="40" y="378" height="30" width="0"><animate attributeName="width" values="0;0;480;480" keyTimes="0;0.66;0.73;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c12"><rect x="40" y="406" height="30" width="0"><animate attributeName="width" values="0;0;920;920" keyTimes="0;0.76;0.765;1" dur="16s" repeatCount="indefinite"/></rect></clipPath>
+    <style>
+      .mono { font-family: Consolas, 'SFMono-Regular', Menlo, 'Courier New', monospace; font-size: 16px; white-space: pre; }
+      .u { fill: #22D3EE; } .at { fill: #8B5CF6; } .cmd { fill: #F1F5F9; }
+      .out { fill: #C7D2FE; } .key { fill: #A78BFA; } .val { fill: #94A3B8; } .ok { fill: #34D399; }
+      .cur { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+    </style>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <rect x="10" y="10" width="980" height="430" rx="16" fill="url(#win)" stroke="url(#edge)" stroke-width="1.5"/>
+    <path d="M10 26 A16 16 0 0 1 26 10 H974 A16 16 0 0 1 990 26 V46 H10 Z" fill="#FFFFFF" fill-opacity="0.04"/>
+    <circle cx="36" cy="28" r="6" fill="#F87171"/>
+    <circle cx="58" cy="28" r="6" fill="#FBBF24"/>
+    <circle cx="80" cy="28" r="6" fill="#34D399"/>
+    <text x="500" y="33" text-anchor="middle" class="mono" font-size="13" fill="#64748B">lab@data-workstation — zsh — 120×32</text>
+  </g>
+
+  <g class="mono" xml:space="preserve">
+    <text y="90" clip-path="url(#c1)"><tspan x="40" class="u">lab</tspan><tspan class="at">:~$ </tspan><tspan class="cmd">whoami</tspan></text>
+    <text x="40" y="118" class="out" clip-path="url(#c2)">full-stack data scientist  ·  real-time, sensor-to-insight systems</text>
+
+    <text y="146" clip-path="url(#c3)"><tspan x="40" class="u">lab</tspan><tspan class="at">:~$ </tspan><tspan class="cmd">cat stack.yml</tspan></text>
+    <text y="174" clip-path="url(#c4)"><tspan x="40" class="key">collect:</tspan><tspan x="148" class="val">[ESP32-S3, C++, MQTT, BLE, Modbus RTU]</tspan></text>
+    <text y="202" clip-path="url(#c5)"><tspan x="40" class="key">process:</tspan><tspan x="148" class="val">[Python, paho-mqtt, pymongo]</tspan></text>
+    <text y="230" clip-path="url(#c6)"><tspan x="40" class="key">analyze:</tspan><tspan x="148" class="val">[MongoDB aggregations, AQI engines: CPCB · USEPA · WHO]</tspan></text>
+    <text y="258" clip-path="url(#c7)"><tspan x="40" class="key">serve:</tspan><tspan x="148" class="val">[Node.js, Express, JWT, cron jobs, FCM, OTA]</tspan></text>
+    <text y="286" clip-path="url(#c8)"><tspan x="40" class="key">visualize:</tspan><tspan x="148" class="val">[React 19, TypeScript, Tailwind, Recharts, Flutter]</tspan></text>
+
+    <text y="314" clip-path="url(#c9)"><tspan x="40" class="u">lab</tspan><tspan class="at">:~$ </tspan><tspan class="cmd">run pipeline --realtime</tspan></text>
+    <g>
+      <rect x="40" y="328" width="420" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.06"/>
+      <rect x="40" y="328" height="10" rx="5" fill="url(#bar)" width="0">
+        <animate attributeName="width" values="0;0;420;420" keyTimes="0;0.43;0.57;1" dur="16s" repeatCount="indefinite"/>
+      </rect>
+      <text x="476" y="338" font-size="13" class="val">
+        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.43;0.44;1" dur="16s" repeatCount="indefinite"/>streaming telemetry…</text>
+    </g>
+    <text y="370" clip-path="url(#c10)"><tspan x="40" class="ok">✔ </tspan><tspan class="out">ingested   </tspan><tspan class="ok">✔ </tspan><tspan class="out">aggregated   </tspan><tspan class="ok">✔ </tspan><tspan class="out">AQI computed   </tspan><tspan class="ok">✔ </tspan><tspan class="out">alerts sent   </tspan><tspan class="ok">✔ </tspan><tspan class="out">dashboards live</tspan></text>
+
+    <text y="398" clip-path="url(#c11)"><tspan x="40" class="u">lab</tspan><tspan class="at">:~$ </tspan><tspan class="cmd">echo $PHILOSOPHY</tspan></text>
+    <text x="40" y="426" fill="#67E8F9" clip-path="url(#c12)">"Data only matters when it reaches a decision."<tspan class="cur" fill="#22D3EE"> █</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="30" viewBox="0 0 1200 30" role="img" aria-labelledby="t">
+  <title id="t">Section divider</title>
+  <defs>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#22D3EE" stop-opacity="0.6"/>
+      <stop offset="0.7" stop-color="#8B5CF6" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E0F2FE" stop-opacity="1"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-300%" width="140%" height="700%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="14" width="1200" height="1.5" fill="url(#line)"/>
+  <rect y="13" width="160" height="3.5" rx="2" fill="url(#spark)" filter="url(#glow)">
+    <animate attributeName="x" values="-160;1200" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <g transform="translate(600 15)" filter="url(#glow)">
+    <rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="#05060F" stroke="#22D3EE" stroke-width="1.5"/>
+    <circle r="2" fill="#8B5CF6">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
